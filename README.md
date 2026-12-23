@@ -13,6 +13,10 @@ This first build focuses on project evidence:
 - Authentic screenshots copied from the audited project repositories
 - Responsive navigation and screenshot lightbox
 
+## Reference-inspired redesign
+
+The homepage now follows a story-unfolding editorial structure inspired by the supplied reference: compact top navigation, photo-led thesis, selected work, archive, experience, working method, about, toolkit, personal note, credentials and contact. Real technology SVGs are stored under `assets/icons/` so the GitHub Pages build does not depend on runtime icon requests.
+
 ## Local preview
 
 ```bash
