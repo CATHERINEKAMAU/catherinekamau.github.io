@@ -17,6 +17,7 @@
   }
 
   const revealItems = document.querySelectorAll('[data-reveal]');
+  revealItems.forEach((item, index) => item.style.setProperty('--reveal-delay', `${Math.min(index * 45, 360)}ms`));
   if ('IntersectionObserver' in window && revealItems.length) {
     const observer = new IntersectionObserver((entries, instance) => {
       entries.forEach((entry) => {

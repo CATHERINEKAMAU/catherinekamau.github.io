@@ -30,3 +30,15 @@ Fetched and reviewed: 2026-12-23
 
 ## Adaptation boundary
 The portfolio adapts the reference’s information architecture, pacing and interaction principles, while keeping Catherine Kamau’s own name, copy, project evidence, CV, certificates, photo and professional positioning. It does not copy the reference’s brand identity, personal story, images or project content.
+
+## Latest source-verified reference tokens
+
+Reference URL: https://www.adinanda.in/#projects
+Reference CSS assets inspected on 2026-12-24:
+- `/_next/static/css/a62f84435f3934d6.css`
+- `/_next/static/css/396250aa663b2464.css`
+- `/_next/static/css/f42cc350b96128be.css`
+
+Observed/source-served interaction details include Satisfy for the handwritten logo, custom book/medium sans files, Georgia for note-style text and ui-monospace for labels. Reference motion uses cubic-bezier lift transitions around `.3,1.5,.5,1`, hero/photo reveal around `.85s`, staggered card entrances, timeline/illustration draw transitions, a pulsing available dot, and reduced-motion media fallbacks. Project/photo hover behavior includes shadow deepening, soft glare, tilt/transform movement and arrow translation.
+
+Current requested Catherine tokens supersede earlier palettes: background `#FAFAFA`, panels `#F4EFF6`, headings `#392F40`, buttons `#46334B`, button hover `#684C6D`, mauve `#8A5F7A` / `#AC6B88`, body `#716774`, blush `#F7E9EF`, available green `#6F8F6B`.
