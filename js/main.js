@@ -62,4 +62,24 @@
   });
 
   document.querySelectorAll('[data-year]').forEach((node) => { node.textContent = new Date().getFullYear(); });
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.project-card, .hero-portrait-wrap').forEach((card) => {
+      card.addEventListener('pointermove', (event) => {
+        const box = card.getBoundingClientRect();
+        const x = (event.clientX - box.left) / box.width - 0.5;
+        const y = (event.clientY - box.top) / box.height - 0.5;
+        card.style.setProperty('--tilt-x', `${(y * -2.4).toFixed(2)}deg`);
+        card.style.setProperty('--tilt-y', `${(x * 2.4).toFixed(2)}deg`);
+        card.style.setProperty('--glare-x', `${((x + .5) * 100).toFixed(1)}%`);
+        card.style.setProperty('--glare-y', `${((y + .5) * 100).toFixed(1)}%`);
+        card.classList.add('is-tilting');
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.removeProperty('--tilt-x');
+        card.style.removeProperty('--tilt-y');
+        card.classList.remove('is-tilting');
+      });
+    });
+  }
 })();
