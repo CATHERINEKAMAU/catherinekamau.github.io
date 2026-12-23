@@ -8,15 +8,25 @@
       menuButton.setAttribute('aria-expanded', String(isOpen));
       menuButton.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
     });
-
-    nav.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        nav.classList.remove('is-open');
-        menuButton.setAttribute('aria-expanded', 'false');
-        menuButton.setAttribute('aria-label', 'Open navigation');
-      });
-    });
+    nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+      nav.classList.remove('is-open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.setAttribute('aria-label', 'Open navigation');
+    }));
   }
+
+  const revealItems = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window && revealItems.length) {
+    const observer = new IntersectionObserver((entries, instance) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          instance.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealItems.forEach((item) => observer.observe(item));
+  } else revealItems.forEach((item) => item.classList.add('is-visible'));
 
   const lightbox = document.querySelector('[data-lightbox]');
   const lightboxImage = lightbox?.querySelector('img');
@@ -27,27 +37,28 @@
     document.body.classList.remove('lightbox-open');
     lightboxImage?.removeAttribute('src');
   };
-
-  document.querySelectorAll('[data-lightbox-trigger]').forEach((trigger) => {
-    trigger.addEventListener('click', () => {
-      if (!lightbox || !lightboxImage) return;
-      lightboxImage.src = trigger.dataset.image || trigger.getAttribute('src') || '';
-      lightboxImage.alt = trigger.dataset.alt || trigger.alt || '';
-      if (lightboxCaption) lightboxCaption.textContent = trigger.dataset.caption || trigger.alt || '';
-      lightbox.hidden = false;
-      document.body.classList.add('lightbox-open');
-      lightbox.querySelector('button')?.focus();
-    });
-  });
-
+  document.querySelectorAll('[data-lightbox-trigger]').forEach((trigger) => trigger.addEventListener('click', () => {
+    if (!lightbox || !lightboxImage) return;
+    lightboxImage.src = trigger.dataset.image || trigger.getAttribute('src') || '';
+    lightboxImage.alt = trigger.dataset.alt || trigger.alt || '';
+    if (lightboxCaption) lightboxCaption.textContent = trigger.dataset.caption || trigger.alt || '';
+    lightbox.hidden = false;
+    document.body.classList.add('lightbox-open');
+    lightbox.querySelector('button')?.focus();
+  }));
   lightbox?.addEventListener('click', (event) => {
     if (event.target === lightbox || event.target.closest('[data-lightbox-close]')) closeLightbox();
   });
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') closeLightbox();
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeLightbox(); });
+
+  const contactForm = document.querySelector('[data-contact-form]');
+  contactForm?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(contactForm);
+    const subject = encodeURIComponent(`Portfolio enquiry from ${data.get('name') || 'a visitor'}`);
+    const body = encodeURIComponent(`Name: ${data.get('name') || ''}\nEmail: ${data.get('email') || ''}\n\n${data.get('message') || ''}`);
+    window.location.href = `mailto:catherine.kamau381@gmail.com?subject=${subject}&body=${body}`;
   });
 
-  document.querySelectorAll('[data-year]').forEach((node) => {
-    node.textContent = new Date().getFullYear();
-  });
+  document.querySelectorAll('[data-year]').forEach((node) => { node.textContent = new Date().getFullYear(); });
 })();
